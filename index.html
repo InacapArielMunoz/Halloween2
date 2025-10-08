@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halloween II - La Noche del Terror Continúa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #1a0a00 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 140, 0, 0.12) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(50, 50, 50, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(100, 100, 100, 0.08) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.5;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.6;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.8;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #ff8800;
+            text-shadow: 
+                0 0 10px #ff8800,
+                0 0 20px #ff6600,
+                0 0 30px #ff4400,
+                0 0 40px #ff2200,
+                3px 3px 0px #000,
+                -3px -3px 0px #000;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+            cursor: pointer;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #ff8800,
+                    0 0 20px #ff6600,
+                    0 0 30px #ff4400,
+                    3px 3px 0px #000,
+                    -3px -3px 0px #000;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #ff8800,
+                    0 0 30px #ff6600,
+                    0 0 40px #ff4400,
+                    0 0 50px #ff2200,
+                    0 0 60px #ff0000,
+                    3px 3px 0px #000,
+                    -3px -3px 0px #000;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .haunted-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+        }
+
+        .myers-icon {
+            font-size: 6rem;
+            animation: myersStalk 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 136, 0, 0.4));
+        }
+
+        .pumpkin-icon {
+            font-size: 6rem;
+            animation: pumpkinGlow 3s ease-in-out infinite;
+        }
+
+        .hospital-icon {
+            font-size: 5rem;
+            animation: hospitalFlicker 5s ease-in-out infinite;
+        }
+
+        @keyframes myersStalk {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.95;
+            }
+            25% { 
+                transform: translateX(10px) scale(1.05);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateX(-5px) scale(1.03);
+                opacity: 0.9;
+            }
+            75% { 
+                transform: translateX(8px) scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pumpkinGlow {
+            0%, 100% {
+                color: #ff8800;
+                filter: drop-shadow(0 0 15px #ff8800);
+                transform: scale(1);
+            }
+            50% {
+                color: #ffaa00;
+                filter: drop-shadow(0 0 30px #ffaa00) drop-shadow(0 0 40px #ff6600);
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes hospitalFlicker {
+            0%, 90%, 100% { 
+                opacity: 1;
+                filter: brightness(1);
+            }
+            93% { 
+                opacity: 0.4;
+                filter: brightness(0.4);
+            }
+            96% { 
+                opacity: 1;
+                filter: brightness(1);
+            }
+            98% { 
+                opacity: 0.3;
+                filter: brightness(0.3);
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.3rem;
+            color: #ff8800;
+            margin-top: 15px;
+            animation: shapeWhisper 4s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes shapeWhisper {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 136, 0, 0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(255, 136, 0, 0.8);
+                color: #ffaa00;
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ff8800;
+            box-shadow: 
+                0 10px 30px rgba(255, 136, 0, 0.3),
+                0 0 20px rgba(255, 136, 0, 0.2);
+        }
+
+        .info-card h3 {
+            color: #ff8800;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(255, 136, 0, 0.08);
+            border: 2px solid #ff8800;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #ff8800;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .myers-note {
+            background: rgba(20, 20, 20, 0.5);
+            border: 2px solid #666;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .myers-note h4 {
+            color: #ff8800;
+            margin-bottom: 10px;
+        }
+
+        .myers-note p {
+            color: #ccc;
+        }
+
+        .franchise-note {
+            background: rgba(255, 136, 0, 0.1);
+            border: 2px solid #cc6600;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .franchise-note h4 {
+            color: #ffaa44;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .franchise-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #ff8800;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #ff8800;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .haunted-scene {
+                flex-direction: column;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .myers-icon {
+                font-size: 4.5rem;
+            }
+
+            .pumpkin-icon {
+                font-size: 5rem;
+            }
+
+            .hospital-icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">HALLOWEEN II</h1>
+            <p class="subtitle">La Noche Continúa (1981)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="haunted-scene">
+                <span class="myers-icon">🔪</span>
+                <span class="pumpkin-icon">🎃</span>
+                <span class="hospital-icon">🏥</span>
+            </div>
+            <div class="warning-text">"The Night He Came Home... Again!"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                Halloween II continúa exactamente donde terminó la primera película, en la misma noche de Halloween de 1978. Después de sobrevivir al ataque inicial de Michael Myers, Laurie Strode es llevada al Hospital Memorial de Haddonfield mientras el Dr. Loomis continúa su búsqueda del asesino. Michael Myers, quien aparentemente no puede ser detenido, sigue a Laurie hasta el hospital, donde desata un baño de sangre entre el personal médico. Mientras tanto, se revela un oscuro secreto familiar que explica la obsesión de Michael con Laurie. Atrapada en los pasillos vacíos del hospital durante la madrugada, Laurie debe enfrentar nuevamente al Shape en una batalla final por su supervivencia.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🎥 Información Técnica</h3>
+                <p><strong>Director:</strong> Rick Rosenthal</p>
+                <p><strong>Guión:</strong> John Carpenter & Debra Hill</p>
+                <p><strong>Año:</strong> 1981</p>
+                <p><strong>Duración:</strong> 92 minutos</p>
+                <p><strong>Género:</strong> Terror slasher</p>
+                <p><strong>Clasificación:</strong> R</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★★☆</span>
+                    <span>6.5/10 IMDb</span>
+                </div>
+                <div class="myers-note">
+                    <h4>🎃 La Noche de Halloween 1978</h4>
+                    <p>La única secuela que continúa directamente desde la noche original de Halloween</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Jamie Lee Curtis</strong> - Laurie Strode</li>
+                    <li><strong>Donald Pleasence</strong> - Dr. Sam Loomis</li>
+                    <li><strong>Charles Cyphers</strong> - Sheriff Leigh Brackett</li>
+                    <li><strong>Jeffrey Kramer</strong> - Graham</li>
+                    <li><strong>Lance Guest</strong> - Jimmy Lloyd</li>
+                    <li><strong>Pamela Susan Shoop</strong> - Karen</li>
+                    <li><strong>Ana Alicia</strong> - Janet Marshall</li>
+                    <li><strong>Dick Warlock</strong> - Michael Myers / The Shape</li>
+                </ul>
+                <div class="franchise-note">
+                    <h4>🎬 La Verdadera Secuela</h4>
+                    <p>Escrita por John Carpenter y considerada la continuación canónica directa</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔪 El Terror Hospitalario</h3>
+                <p>
+                    "Halloween II" es única en la franquicia por ocurrir inmediatamente después de los eventos de la primera película, en la misma noche de Halloween. La ambientación en el hospital crea una atmósfera claustrofóbica y terrorífica, con pasillos vacíos y luces parpadeantes que aumentan la tensión. La película es más gráfica y violenta que su predecesora, reflejando las tendencias del slasher de principios de los 80. John Carpenter regresó como compositor, creando un score inquietante que complementa perfectamente la atmósfera oscura.
+                </p>
+                <p>
+                    <strong>Revelación importante:</strong> Esta película introduce el giro argumental de que Laurie Strode es en realidad la hermana menor de Michael Myers, un detalle que fue retconado en las películas posteriores pero que definió la franquicia durante décadas. <strong>Franquicia:</strong> Halloween III: Season of the Witch (1982), Halloween 4: The Return of Michael Myers (1988), Halloween 5 (1989), Halloween 6 (1995), Halloween H20 (1998), Halloween: Resurrection (2002), Rob Zombie's Halloween II (2009), Halloween (2018), Halloween Kills (2021), Halloween Ends (2022).
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • John Carpenter escribió el guión en solo 10 días después del éxito de la primera película<br>
+                • La escena de la bañera de hidromasaje fue una de las más controversiales y censuradas<br>
+                • Dick Warlock, quien interpretó a Michael Myers, fue también el doble de stunt de Kurt Russell<br>
+                • La película fue filmada en el Hospital Linda Vista de Los Ángeles, un lugar real con su propia historia de terror<br>
+                • John Carpenter dirigió algunas escenas adicionales para hacerla más violenta después de las proyecciones de prueba<br>
+                • El presupuesto fue de $2.5 millones, mucho mayor que los $300,000 de la original<br>
+                • La famosa máscara de Michael Myers se estaba deteriorando, por lo que se hicieron varias réplicas<br>
+                • Recaudó más de $25 millones en taquilla y se convirtió en una de las secuelas más exitosas del género
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>Nunca puedes matar el mal... simplemente regresa. 🔪🎃</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'glow 2s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#ff8800';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#333';
+                    }, 150);
+                });
+            });
+
+            const myersIcon = document.querySelector('.myers-icon');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    myersIcon.style.transform = 'translateX(20px) scale(1.2) rotate(-10deg)';
+                    myersIcon.style.filter = 'drop-shadow(0 0 30px rgba(255, 136, 0, 0.7))';
+                    setTimeout(() => {
+                        myersIcon.style.transform = 'translateX(0) scale(1) rotate(0deg)';
+                        myersIcon.style.filter = 'drop-shadow(0 0 20px rgba(255, 136, 0, 0.4))';
+                    }, 800);
+                }
+            }, 4000);
+
+            const pumpkinIcon = document.querySelector('.pumpkin-icon');
+            setInterval(() => {
+                if (Math.random() > 0.88) {
+                    pumpkinIcon.style.transform = 'scale(1.25) rotate(5deg)';
+                    pumpkinIcon.style.filter = 'drop-shadow(0 0 40px #ffaa00) drop-shadow(0 0 50px #ff6600)';
+                    setTimeout(() => {
+                        pumpkinIcon.style.transform = 'scale(1) rotate(0deg)';
+                        pumpkinIcon.style.filter = 'drop-shadow(0 0 15px #ff8800)';
+                    }, 600);
+                }
+            }, 3500);
+
+            const hospitalIcon = document.querySelector('.hospital-icon');
+            setInterval(() => {
+                if (Math.random() > 0.85) {
+                    hospitalIcon.style.opacity = '0.3';
+                    hospitalIcon.style.filter = 'brightness(0.3)';
+                    setTimeout(() => {
+                        hospitalIcon.style.opacity = '1';
+                        hospitalIcon.style.filter = 'brightness(1)';
+                        setTimeout(() => {
+                            hospitalIcon.style.opacity = '0.2';
+                            setTimeout(() => {
+                                hospitalIcon.style.opacity = '1';
+                            }, 100);
+                        }, 200);
+                    }, 150);
+                }
+            }, 5000);
+
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    const body = document.body;
+                    body.style.background = 'linear-gradient(135deg, #0a0000 0%, #1a0a00 50%, #2a0500 100%)';
+                    setTimeout(() => {
+                        body.style.background = 'linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #1a0a00 100%)';
+                    }, 1000);
+                }
+            }, 8000);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.89) {
+                    warningText.style.fontSize = '1.5rem';
+                    warningText.style.color = '#ffaa00';
+                    warningText.style.textShadow = '0 0 25px rgba(255, 170, 0, 1)';
+                    setTimeout(() => {
+                        warningText.style.fontSize = '1.3rem';
+                        warningText.style.color = '#ff8800';
+                        warningText.style.textShadow = '0 0 10px rgba(255, 136, 0, 0.5)';
+                    }, 500);
+                }
+            }, 6000);
+
+            myersIcon.addEventListener('mouseenter', () => {
+                pumpkinIcon.style.transform = 'scale(1.2)';
+                pumpkinIcon.style.filter = 'drop-shadow(0 0 35px #ff6600)';
+                hospitalIcon.style.opacity = '0.5';
+            });
+
+            myersIcon.addEventListener('mouseleave', () => {
+                pumpkinIcon.style.transform = 'scale(1)';
+                pumpkinIcon.style.filter = 'drop-shadow(0 0 15px #ff8800)';
+                hospitalIcon.style.opacity = '1';
+            });
+
+            const fog = document.querySelector('.fog');
+            setInterval(() => {
+                if (Math.random() > 0.91) {
+                    fog.style.background = `
+                        radial-gradient(circle at 20% 80%, rgba(255, 80, 0, 0.18) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 20%, rgba(80, 80, 80, 0.2) 0%, transparent 40%),
+                        radial-gradient(circle at 40% 40%, rgba(150, 150, 150, 0.12) 0%, transparent 50%)`;
+                    setTimeout(() => {
+                        fog.style.background = `
+                            radial-gradient(circle at 20% 80%, rgba(255, 140, 0, 0.12) 0%, transparent 30%),
+                            radial-gradient(circle at 80% 20%, rgba(50, 50, 50, 0.15) 0%, transparent 40%),
+                            radial-gradient(circle at 40% 40%, rgba(100, 100, 100, 0.08) 0%, transparent 50%)`;
+                    }, 2000);
+                }
+            }, 7000);
+        });
+    </script>
+</body>
+</html>
